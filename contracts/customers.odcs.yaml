@@ -7,10 +7,14 @@ schema:
   - name: customers
     logicalType: object
     properties:
-      - {name: customer_id, logicalType: string, required: true, primaryKey: true} # TODO CP5: add classification
-      - {name: full_name, logicalType: string} # TODO CP5: add classification
-      - {name: email, logicalType: string} # TODO CP5: add classification
-      - {name: phone, logicalType: string} # TODO CP5: add classification
-      - {name: national_id, logicalType: string} # TODO CP5: add classification
-      - {name: region, logicalType: string} # TODO CP5: add classification
-      - {name: segment, logicalType: string} # TODO CP5: add classification
+      # Internal join key: still links to a person, so it is never published outside.
+      - {name: customer_id, logicalType: string, required: true, primaryKey: true, classification: internal}
+      # Direct identifiers of a person (personal data under Decree 356/2025/ND-CP).
+      - {name: full_name, logicalType: string, classification: restricted}
+      - {name: email, logicalType: string, classification: restricted}
+      - {name: phone, logicalType: string, classification: restricted}
+      - {name: national_id, logicalType: string, classification: restricted}
+      # Three coarse values, used as the access-filter condition.
+      - {name: region, logicalType: string, classification: public}
+      # Business attribute.
+      - {name: segment, logicalType: string, classification: internal}
